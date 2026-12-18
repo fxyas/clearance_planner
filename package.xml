@@ -1,0 +1,13 @@
+<package format="3">
+<name>clearance_planner</name>
+<version>0.1.0</version>
+<description>Cost-aware A* global planning for mobile robots</description>
+<maintainer email="140090112+fxyas@users.noreply.github.com">Mohammed Fayas MV</maintainer>
+<license>Proprietary</license>
+<buildtool_depend>ament_cmake</buildtool_depend>
+<depend>nav2_core</depend>
+<depend>nav2_costmap_2d</depend>
+<depend>pluginlib</depend>
+<test_depend>ament_cmake_gtest</test_depend>
+<export><build_type>ament_cmake</build_type></export>
+</package>

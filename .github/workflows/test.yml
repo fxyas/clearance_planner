@@ -1,0 +1,25 @@
+name: Jazzy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y ros-jazzy-nav2-core ros-jazzy-ament-cmake-gtest python3-colcon-common-extensions python3-matplotlib python3-scipy
+      - name: Build and test
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release
+          source install/setup.bash
+          colcon test
+          colcon test-result --verbose
+          g++ -std=c++17 -O2 bench/run.cpp -o bench/runner
+          MPLBACKEND=Agg python3 bench/report.py > actual.csv
+          diff -u bench/results.csv actual.csv
