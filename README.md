@@ -53,6 +53,14 @@ planner_server:
       cost_weight: 4.0
 ```
 
+## Tune `cost_weight` in simulation
+
+The parameter is read when the planner plugin is configured. Its default is `4.0`; valid values are from `0.0` to `100.0`. Edit the planner server YAML and restart or reconfigure Nav2 to apply a change; a runtime parameter update alone does not reload the plugin's cached weight.
+
+Start with `0.0` as a distance-only baseline, then compare against `4.0` using the same map, start/goal poses and inflation parameters. Record path length, minimum obstacle clearance and planning latency. Increase the weight only if the clearance benefit justifies the extra travel and search time. No weight can make an occupied or unknown (253–255) cell traversable.
+
+If the planner reports `NoValidPathCouldBeFound`, inspect the global costmap for disconnected free space. If it reports `PlannerTFError`, check that both poses are in the global costmap frame. Avoid interpreting the synthetic benchmark as a guarantee of clearance on a real robot.
+
 ## Design and limits
 
 - The planner snapshots the grid under its mutex and releases the lock before searching. It expects both poses in the global frame and preserves the goal orientation.
